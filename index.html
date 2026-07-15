@@ -21,15 +21,15 @@
   html { scroll-behavior: smooth; }
   body { font-family: Arial, 'Segoe UI', Helvetica, sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
 
-  nav { position: sticky; top: 0; z-index: 100; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 56px; }
-  .nav-name { color: var(--white); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+  nav { position: sticky; top: 0; z-index: 100; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 56px; box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(0,0,0,0.06); }
+  .nav-name { color: var(--navy); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
   .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13px; letter-spacing: 0.03em; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--white); }
+  .nav-links a { color: var(--mid); text-decoration: none; font-size: 13px; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--navy); }
 
   .hero { background: var(--navy); padding: 80px 48px 72px; border-bottom: 4px solid var(--teal); }
   .hero-inner { max-width: 800px; }
-  .hero-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--teal); text-transform: uppercase; margin-bottom: 20px; }
+  .hero-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: rgba(255,255,255,0.70); text-transform: uppercase; margin-bottom: 20px; }
   .hero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 52px; font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
   .hero-tagline { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 28px; font-weight: 400; }
   .hero-tagline span { color: var(--white); font-weight: 600; }
@@ -411,6 +411,83 @@
     font-size: 14px; font-weight: 800; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--teal); margin-bottom: 0;
   }
+
+
+
+  /* ─── CHAPTER PROGRESS BAR (horizontal, below nav) ─── */
+  .ch-bar {
+    position: fixed;
+    top: 56px;
+    left: 0; right: 0;
+    height: 40px;
+    display: flex;
+    gap: 2px;
+    z-index: 90;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    background: #EBF0F9;
+    border-bottom: 1px solid #CFDAEF;
+    box-shadow: 0 1px 4px rgba(31,56,100,0.08);
+  }
+  .ch-bar.cb-visible { opacity: 1; pointer-events: all; }
+  .ch-seg {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+    overflow: hidden;
+  }
+  /* Thin fill track along the top of each segment */
+  .ch-seg::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; right: 0;
+    height: 3px;
+    background: #AABCDB;
+  }
+  /* Fill that grows left-to-right */
+  .ch-fill {
+    position: absolute;
+    left: 0; top: 0;
+    width: 0%;
+    height: 3px;
+    background: #1F3864;
+    transition: width 0.08s linear;
+    z-index: 1;
+  }
+  /* Divider between segments */
+  .ch-seg + .ch-seg { border-left: 1px solid #CFDAEF; }
+  /* Labels inside the segment */
+  .ch-tip-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8FA3C8;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .ch-tip-topic {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8FA3C8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s, font-weight 0.2s;
+  }
+  /* Active segment: labels light up */
+  .ch-seg.cb-active .ch-tip-label { color: #1F3864; }
+  .ch-seg.cb-active .ch-tip-topic { color: #1F3864; font-weight: 700; }
+  /* Hover highlight */
+  .ch-seg:hover { background: #DDE6F4; }
+  @media (max-width: 768px) { .ch-bar { display: none; } }
+
   @media (max-width: 768px) {
     nav { padding: 0 24px; }
     .hero { padding: 56px 24px 48px; }
@@ -430,12 +507,30 @@
 </head>
 <body>
 
+  <!-- YouTube-style chapter progress bar -->
+  <div class="ch-bar" id="chBar">
+  <div class="ch-seg" data-id="cs1" id="chSeg1">
+    <div class="ch-fill" id="chFill1"></div>
+    <div class="ch-tip-label">Case Study 01</div>
+    <div class="ch-tip-topic">Ariba P2P</div>
+  </div>
+  <div class="ch-seg" data-id="cs2" id="chSeg2">
+    <div class="ch-fill" id="chFill2"></div>
+    <div class="ch-tip-label">Case Study 02</div>
+    <div class="ch-tip-topic">Lease Approval</div>
+  </div>
+  <div class="ch-seg" data-id="cs3" id="chSeg3">
+    <div class="ch-fill" id="chFill3"></div>
+    <div class="ch-tip-label">Case Study 03</div>
+    <div class="ch-tip-topic">Planning Efficiency</div>
+  </div>
+</div>
+
+
 <nav>
-  <div class="nav-name" style="font-weight:400;opacity:0.65;letter-spacing:0.06em;font-size:13px;">Portfolio</div>
+  <div class="nav-name" style="font-weight:400;opacity:0.65;letter-spacing:0.06em;font-size:13px;">Anna's Portfolio</div>
   <ul class="nav-links">
-    <li><a href="#cs1">Case Study 1</a></li>
-    <li><a href="#cs2">Case Study 2</a></li>
-    <li><a href="#cs3">Case Study 3</a></li>
+    <li><a href="#cs1">Case Studies</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -753,7 +848,6 @@
 
         </div>
       </div>
-    </div>
     </div>
 
     <p class="process-heading">MY APPROACH</p>
@@ -1077,6 +1171,64 @@
     <div class="contact-item"><span>Languages</span>Cantonese · English · Mandarin</div>
   </div>
 </section>
+
+
+
+
+  <script>
+  (function () {
+    var bar   = document.getElementById('chBar');
+    var segs  = [document.getElementById('chSeg1'), document.getElementById('chSeg2'), document.getElementById('chSeg3')];
+    var fills = [document.getElementById('chFill1'), document.getElementById('chFill2'), document.getElementById('chFill3')];
+    var ids   = ['cs1', 'cs2', 'cs3'];
+
+    var hero       = document.querySelector('.hero');
+    var competency = document.querySelector('.competency-strip');
+    var contact    = document.querySelector('.contact-section');
+
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+
+    function getBounds() {
+      var cs1top = top(document.getElementById('cs1'));
+      var cs2top = top(document.getElementById('cs2'));
+      var cs3top = top(document.getElementById('cs3'));
+      var ctop   = top(contact);
+      return [
+        { start: cs1top, end: cs2top },
+        { start: cs2top, end: cs3top },
+        { start: cs3top, end: ctop }
+      ];
+    }
+
+    function update() {
+      var sy = window.scrollY;
+      var showFrom = top(hero) + hero.offsetHeight + competency.offsetHeight - 60;
+      var hideFrom = top(contact) - 60;
+
+      bar.classList.toggle('cb-visible', sy >= showFrom && sy < hideFrom);
+
+      var bounds = getBounds();
+      bounds.forEach(function(b, i) {
+        var prog = Math.min(1, Math.max(0, (sy - b.start) / (b.end - b.start)));
+        fills[i].style.width = (prog * 100) + '%';
+        segs[i].classList.toggle('cb-active', sy >= b.start && sy < b.end);
+      });
+
+    }
+
+    // Click to scroll
+    segs.forEach(function(seg) {
+      seg.addEventListener('click', function() {
+        var target = document.getElementById(seg.dataset.id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    setTimeout(update, 100);
+  })();
+  </script>
 
 </body>
 </html>
