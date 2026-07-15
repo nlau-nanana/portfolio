@@ -399,6 +399,18 @@
   }
 
 
+
+  /* ─── CASE STUDY NUMBER HEADERS ─── */
+  .cs-num-row { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .cs-big-num {
+    font-size: 80px; font-weight: 900; color: #DDE4EF;
+    line-height: 1; font-family: Georgia, serif; letter-spacing: -2px;
+    flex-shrink: 0; user-select: none;
+  }
+  .section-label {
+    font-size: 14px; font-weight: 800; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0;
+  }
   @media (max-width: 768px) {
     nav { padding: 0 24px; }
     .hero { padding: 56px 24px 48px; }
@@ -419,7 +431,7 @@
 <body>
 
 <nav>
-  <div class="nav-name">AU NGA LAM, ANNA</div>
+  <div class="nav-name" style="font-weight:400;opacity:0.65;letter-spacing:0.06em;font-size:13px;">Portfolio</div>
   <ul class="nav-links">
     <li><a href="#cs1">Case Study 1</a></li>
     <li><a href="#cs2">Case Study 2</a></li>
@@ -479,7 +491,10 @@
 <!-- ── CASE STUDY 1 ── -->
 <section class="section" id="cs1">
   <div class="content-max">
-    <div class="section-label">Case Study 01</div>
+    <div class="cs-num-row">
+      <div class="cs-big-num">01</div>
+      <div class="section-label">Case Study 01</div>
+    </div>
     <h2 class="cs-title">Designing a Region-Wide Procurement Experience for 6 Markets</h2>
     <div class="cs-meta">
       <span class="cs-tag cs-tag-dark">SAP Ariba Implementation</span>
@@ -617,7 +632,10 @@
 <!-- ── CASE STUDY 2 ── -->
 <section class="section section-alt" id="cs2">
   <div class="content-max">
-    <div class="section-label">Case Study 02</div>
+    <div class="cs-num-row">
+      <div class="cs-big-num">02</div>
+      <div class="section-label">Case Study 02</div>
+    </div>
     <h2 class="cs-title">From Discovery to System Foundation — A 3-Year Process Design Journey</h2>
     <div class="cs-meta">
       <span class="cs-tag cs-tag-dark">Process Discovery &amp; Redesign</span>
@@ -765,18 +783,25 @@
         <div class="step-num">4</div>
         <div class="step-content">
           <strong>As-Is vs To-Be Process Redesign</strong>
-          <p>Redesigned the approval flow: moved the SIF Final Approver from Step 5 to Step 7; added a mandatory compliance upload step requiring the Corporate approval email to be uploaded to SIF — a proactive compliance measure not requested by stakeholders, but essential for audit trail integrity.</p>
+          <p>Redesigned the approval flow: proposed consolidating templates into one master file; moved the SIF Final Approver to Step 8 (after Global approval); and added Step 7 — mandatory upload of the Corporate approval email to SIF, creating a formal audit trail. Both compliance changes were proactive, not requested by stakeholders.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">5</div>
+        <div class="step-content">
+          <strong>Template Simplification &amp; Automation Proposal</strong>
+          <p>Proposed replacing the two separate templates (Local Management Excel and Global Forum template) with a single master template covering all required fields. From this master, proposed developing a Macro tool to auto-generate purpose-specific outputs: a Finance-only sheet showing EBIT figures for the Finance team, and an Executive Summary showing high-level figures and store information only for the Global Real Estate Forum. This would eliminate duplicate data entry across files and standardise the format across all 6 APAC markets.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
         <div class="step-content">
           <strong>Executive Proposal &amp; Vendor Engagement</strong>
           <p>Presented findings to Senior Management — proposal approved in principle. Initiated vendor engagement with the SIF vendor to obtain a development quote. Quote came back above available IT budget; project placed on hold pending funding.</p>
         </div>
       </div>
       <div class="step">
-        <div class="step-num">6</div>
+        <div class="step-num">7</div>
         <div class="step-content">
           <strong>2026: Work Validated — Becomes System Foundation</strong>
           <p>In early 2026, Global HQ discontinued SIF due to high licensing costs. The IT team — now tasked with selecting a replacement system — came back to retrieve the 2023–24 analysis and user requirements. The work produced in this project became the direct input for the new system selection project, two years after delivery.</p>
@@ -886,7 +911,10 @@
 <!-- ── CASE STUDY 3 ── -->
 <section class="section" id="cs3">
   <div class="content-max">
-    <div class="section-label">Case Study 03</div>
+    <div class="cs-num-row">
+      <div class="cs-big-num">03</div>
+      <div class="section-label">Case Study 03</div>
+    </div>
     <h2 class="cs-title">Finding the Structural Root Cause of a Planning Efficiency Gap</h2>
     <div class="cs-meta">
       <span class="cs-tag cs-tag-dark">Process Analysis &amp; Org Design</span>
@@ -947,7 +975,7 @@
 
         <div class="gfx-rca-problem">
           <div class="gfx-rca-tag">PROBLEM IDENTIFIED</div>
-          <div class="gfx-rca-title">Efficiency Gap: Brand A China allocation team consistently slower than Brand B China</div>
+          <div class="gfx-rca-title">China Allocation Efficiency Gap: Brand A team consistently slower than Brand B</div>
         </div>
 
         <div class="gfx-rca-arrow">↓</div>
@@ -1001,7 +1029,7 @@
         <div class="gfx-rca-arrow">↓</div>
 
         <div class="gfx-rca-outcome">
-          ✓ &nbsp;Escalated to Regional Head → APAC COO → China President &nbsp;·&nbsp; Org restructure approved
+          ✓ &nbsp;Escalated to Regional Planning Head → APAC COO → China President &nbsp;·&nbsp; Org restructure approved
         </div>
 
       </div>
@@ -1011,7 +1039,7 @@
     <div class="impact-strip">
       <div class="impact-heading">Impact</div>
       <div class="impact-grid">
-        <div class="impact-stat"><div class="number">3</div><div class="label">Levels of executive buy-in: Regional Head → APAC COO → China President</div></div>
+        <div class="impact-stat"><div class="number">3</div><div class="label">Levels of executive buy-in: Regional Planning Head → APAC COO → China President</div></div>
         <div class="impact-stat"><div class="number">2</div><div class="label">Root causes identified — structural (org design) and behavioural (system trust)</div></div>
         <div class="impact-stat"><div class="number">1</div><div class="label">Org restructure approved and implemented</div></div>
         <div class="impact-stat"><div class="number">2</div><div class="label">Brands aligned in allocation process structure</div></div>
